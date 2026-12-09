@@ -46,9 +46,19 @@ if src.lower().endswith(".apk"):
 else:
     idx = src
 out_json = os.path.join(W, "_rt_gate.json")
-r = subprocess.run(["node", os.path.join(W, "cdp_suite.js"), idx, os.path.join(W, "plan_gate.json"), out_json, "1500"],
-                   cwd=W, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
-print((r.stdout or "")[-3000:])
+# ★ 2026-12-09：不用 capture_output=True —— 那会创建管道，
+#   而 node 又要 spawn msedge，嵌套管道在 sandbox 里会失败（AGENTS.md 记过这个坑）。
+#   改成把 stdout/stderr 重定向到文件，跑完再读。
+_so = os.path.join(W, "_rt_gate_stdout.txt")
+_se = os.path.join(W, "_rt_gate_stderr.txt")
+with open(_so, "w", encoding="utf-8", errors="replace") as fo, \
+     open(_se, "w", encoding="utf-8", errors="replace") as fe:
+    r = subprocess.run(
+        ["node", os.path.join(W, "cdp_suite.js"), idx, os.path.join(W, "plan_gate.json"), out_json, "1500"],
+        cwd=W, stdout=fo, stderr=fe, env=env)
+_stdout = open(_so, encoding="utf-8", errors="replace").read() if os.path.exists(_so) else ""
+_stderr = open(_se, encoding="utf-8", errors="replace").read() if os.path.exists(_se) else ""
+print(_stdout[-3000:])
 FAIL = []
 
 
@@ -59,7 +69,7 @@ def chk(name, ok, detail=""):
 
 
 if r.returncode != 0 or not os.path.exists(out_json):
-    chk("G0 cdp_suite 运行", False, (r.stderr or "")[-500:])
+    chk("G0 cdp_suite 运行", False, (_stderr or _stdout or "")[-500:])
     sys.exit(1)
 rep = json.load(open(out_json, encoding="utf-8"))
 chk("G1 页面就绪", rep.get("ready") is True, "%ss" % rep.get("readySec"))
