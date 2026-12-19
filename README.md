@@ -6,7 +6,7 @@ Degrees of Lewdity（Lyra 0.5.12.13 CHS，56 个模组 + 枯木逢春 modpack）
 所有修复都遵循一条硬规矩：**不靠拿掉作者功能来换日志安静**。
 
 > **🆕 2026-12-19 · 0.5.14.5 升级适配（第 65 轮）** —— 详见 [第65轮报告](<docs/第65轮报告-0.5.14.5升级适配.md>)
-> 0.5.14.5 自建中文底包（`index_05145_zh_full.html`，138.9 MB）：ModLoader 日志 error 162 → **10**（fix01–fix86），warning 8 → 4，加载 46s、DOM 红字 0；validate 22/22。
+> 0.5.14.5 自建中文底包（`index_05145_zh_full.html`，138.9 MB）：ModLoader 日志 error 162 → **0**（fix01–fix88；枯木逢春 deadwood-reblooms 因不兼容已临时移除，作者适配版 issue #8），warning 8 → 0，加载 31s、DOM 红字 0；validate 22/22。
 > 旧版 0.5.12.13 成品包门禁复核全绿：REGRESS 98/98 · validate 22/22 · RT_GATE G1–G9 全过。
 
 > **最新：第 8 轮** —— ✅ **用户实机反馈的四类问题已修；REGRESS 98/98 + RT_GATE G1–G9 全过！**
